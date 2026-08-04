@@ -1,10 +1,12 @@
-import { CommonModule, JsonPipe, NgOptimizedImage } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet } from '@angular/router';
+//Interface
+import { ICardItem } from './interface/ICardItem.interface';
+
 //component
 import { ModalAddCard } from './modal-add-card/modal-add-card';
-import { ICardItem } from './interface/ICardItem.interface';
+import { CardList } from './card-list/card-list';
 
 @Component({
   selector: 'app-home',
@@ -12,7 +14,8 @@ import { ICardItem } from './interface/ICardItem.interface';
     NgOptimizedImage, 
     FormsModule, 
     CommonModule, 
-    ModalAddCard],
+    ModalAddCard, 
+    CardList],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -37,10 +40,13 @@ export class Home {
   }
 
   public getInputAndAddCard(value: ICardItem) {
+    console.log(value);
     this.#setCarsItems.update(items => {
       const updated = [...items, value];
       localStorage.setItem('@my-card', JSON.stringify(updated));
       return updated;
+
+      
     });
   }
 }
