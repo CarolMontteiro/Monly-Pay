@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 
 //Interface
-import { ICardItem } from '../interface/ICardItem.interface';
+import { Mes } from '../interface/Mes.interface';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,5 +11,5 @@ import { CommonModule } from '@angular/common';
   styleUrl: './card-list.css',
 })
 export class CardList {
-  public inputListCard = input.required<ICardItem[]>();
+  public inputListCard = input.required<Mes[]>();
 }

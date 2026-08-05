@@ -1,12 +1,12 @@
 import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-//Interface
-import { ICardItem } from './interface/ICardItem.interface';
 
 //component
 import { ModalAddCard } from './modal-add-card/modal-add-card';
 import { CardList } from './card-list/card-list';
+import { MesService } from './services/mes.service';
+import { Mes } from './interface/Mes.interface';
 
 @Component({
   selector: 'app-home',
@@ -32,21 +32,10 @@ export class Home {
     this.showModal = false;
   }
 
-  #setCarsItems = signal<ICardItem[]>(this.#parseItems());
-  public cards = this.#setCarsItems.asReadonly();
+  #mesService = inject(MesService);
+  public meses = this.#mesService.meses;
 
-  #parseItems(): ICardItem[] {
-    return JSON.parse(localStorage.getItem('@my-card') || '[]');
-  }
-
-  public getInputAndAddCard(value: ICardItem) {
-    console.log(value);
-    this.#setCarsItems.update(items => {
-      const updated = [...items, value];
-      localStorage.setItem('@my-card', JSON.stringify(updated));
-      return updated;
-
-      
-    });
+  getInputAndAddCard(value: Mes) {
+    this.#mesService.addMes(value);
   }
 }

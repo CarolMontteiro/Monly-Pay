@@ -22,7 +22,7 @@
          <app-modal-add-card 
          [show]="showModal"
          (close)="closeModal()"
-         [inputListCard]="cards()"
+         [inputListCard]="meses()"
          (outputAddCardList)="getInputAndAddCard($event)" />
      </div>
 
@@ -35,6 +35,6 @@
 
 <main class="bg-secundary flex justify-center items-center">
      <div class="container mx-auto">
-          <app-card-list [inputListCard]="cards()" />
+          <app-card-list [inputListCard]="meses()" />
      </div>
 </main>

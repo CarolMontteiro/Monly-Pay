@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, ElementRef, input, output, viewChild,} from '@angular/core';
-import { ICardItem } from '../interface/ICardItem.interface';
+import { Mes } from '../interface/Mes.interface';
 
 @Component({
   selector: 'app-modal-add-card',
@@ -18,9 +18,9 @@ export class ModalAddCard {
   
   public inputText = viewChild<ElementRef<HTMLInputElement>>("inputText");
 
-  public inputListCard = input.required<ICardItem[]>();
+  public inputListCard = input.required<Mes[]>();
 
-  public outputAddCardList = output<ICardItem>();
+  public outputAddCardList = output<Mes>();
   public addCard(value: string) {
     if(!value.trim()) return; {
      
@@ -30,8 +30,8 @@ export class ModalAddCard {
 
       this.outputAddCardList.emit({
         id,
-        checked: false,
-        value
+        nome: value,
+        pessoas:[],
       })
       
       this.close.emit();
