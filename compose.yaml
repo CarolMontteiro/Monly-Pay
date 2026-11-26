@@ -1,0 +1,56 @@
+name: monly-pay
+
+services:
+  # Angular (ng serve) com hot reload: a pasta do projeto é ligada ao container.
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /tmp
+      NG_CLI_ANALYTICS: "false"
+    # Instala as dependências só se ainda não existirem, depois sobe o Angular.
+    command: sh -c "test -d node_modules || npm ci; npx ng serve --host 0.0.0.0 --port 4200"
+    ports:
+      - "127.0.0.1:${FRONTEND_PORT:-4200}:4200"
+    volumes:
+      - .:/app
+
+  # API em Laravel. O código fica na pasta ./backend.
+  backend:
+    build: ./docker/backend
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      HOME: /tmp
+      COMPOSER_HOME: /tmp/composer
+    # A conexão com o banco fica em backend/.env (DB_HOST=db, o nome do serviço abaixo).
+    # O "artisan serve" não repassa variáveis do container, então elas não vão aqui.
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    ports:
+      - "127.0.0.1:${BACKEND_PORT:-8000}:8000"
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Banco MySQL. Os dados ficam no volume "mysql_data" e sobrevivem a reinícios.
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql_data:
