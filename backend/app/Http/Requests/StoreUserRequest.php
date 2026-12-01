@@ -5,10 +5,10 @@ namespace App\Http\Requests;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 
-class StorePessoaRequest extends FormRequest
+class StoreUserRequest extends FormRequest
 {
     /**
-     * Ainda não há login, então qualquer requisição pode cadastrar.
+     * Não há login no projeto, então qualquer requisição pode cadastrar.
      */
     public function authorize(): bool
     {
@@ -16,14 +16,14 @@ class StorePessoaRequest extends FormRequest
     }
 
     /**
-     * Regras de validação, espelhando a coluna nome VARCHAR(100) NOT NULL.
+     * Só o nome é pedido: email e senha não são usados (sem login).
      *
      * @return array<string, ValidationRule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
-            'nome' => ['required', 'string', 'max:100'],
+            'name' => ['required', 'string', 'max:255'],
         ];
     }
 
@@ -35,9 +35,9 @@ class StorePessoaRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nome.required' => 'Informe o nome da pessoa.',
-            'nome.string' => 'O nome precisa ser um texto.',
-            'nome.max' => 'O nome pode ter no máximo 100 caracteres.',
+            'name.required' => 'Informe o nome do usuário.',
+            'name.string' => 'O nome precisa ser um texto.',
+            'name.max' => 'O nome pode ter no máximo 255 caracteres.',
         ];
     }
 }

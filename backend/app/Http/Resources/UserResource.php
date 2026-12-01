@@ -6,10 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * Define o formato do JSON que a API devolve para uma pessoa.
- * O Angular recebe exatamente estes campos.
+ * Formato do JSON que a API devolve para um usuário.
+ * Só os campos que o app usa: email, senha e tokens nunca saem daqui.
  */
-class PessoaResource extends JsonResource
+class UserResource extends JsonResource
 {
     /**
      * @return array<string, mixed>
@@ -18,7 +18,7 @@ class PessoaResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'nome' => $this->nome,
+            'name' => $this->name,
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];

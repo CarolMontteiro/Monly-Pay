@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Api\PessoaController;
+use App\Http\Controllers\Api\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +19,8 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-// Pessoas: por enquanto só o cadastro (POST /api/pessoas -> PessoaController@store).
-// Quando vierem listar/editar/excluir, basta ampliar o only([...]).
-Route::apiResource('pessoas', PessoaController::class)->only(['store']);
+// Usuários:
+//   GET  /api/users -> UserController@index (listar)
+//   POST /api/users -> UserController@store (cadastrar)
+// Quando vierem editar/excluir, basta ampliar o only([...]).
+Route::apiResource('users', UserController::class)->only(['index', 'store']);
