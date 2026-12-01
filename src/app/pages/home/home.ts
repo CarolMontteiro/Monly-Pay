@@ -1,41 +1,45 @@
-import { CommonModule, NgOptimizedImage } from '@angular/common';
-import { Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { NgOptimizedImage } from '@angular/common';
+import { Component, signal, inject, OnInit} from '@angular/core';
+import { RouterLink } from '@angular/router';
 
-//component
-import { ModalAddCard } from './modal-add-card/modal-add-card';
-import { CardList } from './card-list/card-list';
-import { MesService } from './services/mes.service';
-import { Mes } from './interface/Mes.interface';
+  //component
+import { ModalAddUsuario } from './modal-add-usuario/modal-add-usuario';
+import { Usuario, UserService } from './services/user.service';
 
 @Component({
   selector: 'app-home',
   imports: [
-    NgOptimizedImage, 
-    FormsModule, 
-    CommonModule, 
-    ModalAddCard, 
-    CardList],
+    NgOptimizedImage,
+    ModalAddUsuario, 
+    RouterLink],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {
-  newNameList = '';
+export class Home implements OnInit {
+  #userervice = inject(UserService);
+
   showModal = false;
+  mensagem = signal<string | null>(null);
+  temUsuarios = signal(false);
+
+  ngOnInit() {
+    this.#userervice.listar().subscribe((usuarios) => {
+      this.temUsuarios.set(usuarios.length > 0);
+    });
+  }
 
   openModal() {
-    this.newNameList = '';
-    this.showModal = true; 
+    this.mensagem.set(null);
+    this.showModal = true;
   }
 
   closeModal() {
     this.showModal = false;
   }
 
-  #mesService = inject(MesService);
-  public meses = this.#mesService.meses;
-
-  getInputAndAddCard(value: Mes) {
-    this.#mesService.addMes(value);
+  aoCadastrarUsuario(usuario: Usuario) {
+    this.temUsuarios.set(true);
+    this.mensagem.set(`${usuario.name} foi cadastrado(a) com sucesso.`);
+    setTimeout(() => this.mensagem.set(null), 4000);
   }
 }

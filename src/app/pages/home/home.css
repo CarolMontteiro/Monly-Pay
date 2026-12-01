@@ -17,10 +17,3 @@
 .custom-shape-divider-bottom-1768932957 .shape-fill {
      fill: #7C59EB;
 }
-
-@keyframes border-card {
-     0%   {border-left: 2px solid #ffffff;}
-     25%  {border-left: 3px solid #FDA063;}
-     50%  {border-left: 4px solid #FA8661;}
-     100% {border-left: 5px solid #FE6367;}
- }

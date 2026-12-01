@@ -1,0 +1,7 @@
+<h1>Usuários</h1>
+
+@for (usuario of usuarios(); track usuario.id) {
+  <p>{{ usuario.name }}</p>
+} @empty {
+    <p>Nenhum usuário encontrado</p>
+}
