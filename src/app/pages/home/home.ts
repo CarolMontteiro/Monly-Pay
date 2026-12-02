@@ -13,17 +13,16 @@ import { Usuario, UserService } from './services/user.service';
     ModalAddUsuario, 
     RouterLink],
   templateUrl: './home.html',
-  styleUrl: './home.css',
 })
 export class Home implements OnInit {
-  #userervice = inject(UserService);
+  #userService = inject(UserService);
 
   showModal = false;
   mensagem = signal<string | null>(null);
   temUsuarios = signal(false);
 
   ngOnInit() {
-    this.#userervice.listar().subscribe((usuarios) => {
+    this.#userService.listar().subscribe((usuarios) => {
       this.temUsuarios.set(usuarios.length > 0);
     });
   }

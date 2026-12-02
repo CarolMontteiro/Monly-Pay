@@ -1,45 +1,62 @@
+<div class="relative min-h-screen bg-slate-50">
+     <!-- Grade do fundo: só decoração. A máscara apaga a grade aos poucos, do topo para baixo. -->
+     <div class="absolute inset-0
+                 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)]
+                 bg-[length:20px_30px]
+                 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]"></div>
 
-<header class="bg-background flex justify-center items-center min-h-screen m-0">
-     @if(showModal) {
-          <div class="fixed w-screen h-screen bg-background"></div>
-     }
-     <div class="container mx-auto">
-          <div class="flex justify-center items-center">
-               <img ngSrc="/imageHome.png" width="500" height="500" priority alt="">
-               <div>
-                    <h1 class="text-secundary text-[35px] font-medium">
-                         <span class="text-primary text-[50px] font-medium font-[Inder, sans-serif]">
-                              MonlyPay
-                         </span>
-                         — menos caos, mais controle
-                    </h1>
+     <header class="relative z-10 flex justify-center items-center min-h-screen">
+          @if (showModal) {
+               <div class="fixed inset-0 bg-background"></div>
+          }
 
-                    <button (click)="openModal()" class="bg-secundary mt-6 px-8 py-2 font-bold text-white rounded-lg cursor-pointer shadow-md hover:bg-[linear-gradient(0deg,rgba(255,100,110,1),rgba(255,160,104,1))]">
-                         Adicionar usuário
-                         <i class="fa-solid fa-user-plus ml-1"></i>
-                    </button>
+          <div class="container mx-auto">
+               <div class="flex justify-center items-center gap-12">
+                    <img ngSrc="/home.png" width="500" height="453" priority alt="Ilustração de uma lista de usuários com calendário">
 
-                    @if (temUsuarios()) {
-                         <a routerLink="/usuarios" class="bg-secundary mt-6 px-8 py-2 font-bold text-white rounded-lg cursor-pointer shadow-md hover:bg-[linear-gradient(0deg,rgba(255,100,110,1),rgba(255,160,104,1))]">
-                              Ver usuários
-                         </a>
-                    }
+                    <div>
+                         <h1 class="text-secundary text-[35px] font-medium">
+                              <span class="text-primary text-[50px] font-inder">MonlyPay</span>
+                              — menos caos, mais controle
+                         </h1>
 
-                    @if (mensagem()) {
-                    <p class="mt-3 font-medium text-secundary">{{ mensagem() }}</p>
-                    }
+                         <div class="flex gap-3 mt-6">
+                              <!-- Botão 3D: o before: é a "base" rosa que fica atrás e abaixo do botão.
+                                   No hover o botão desce um pouco e a base sobe, dando a sensação de apertar. -->
+                              <button (click)="openModal()"
+                                   class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
+                                          transform-3d transition duration-150 ease-out
+                                          hover:bg-botao-hover hover:text-white hover:translate-y-1
+                                          before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
+                                          before:[transform:translate3d(0,0.75em,-1em)] before:transition-transform before:duration-150
+                                          hover:before:[transform:translate3d(0,0.5em,-1em)]">
+                                   Adicionar usuário
+                                   <i class="fa-solid fa-user-plus ml-1"></i>
+                              </button>
+
+                              @if (temUsuarios()) {
+                                   <a routerLink="/usuarios"
+                                        class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
+                                               transform-3d transition duration-150 ease-out
+                                               hover:bg-botao-hover hover:text-white hover:translate-y-1
+                                               before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
+                                               before:[transform:translate3d(0,0.75em,-1em)] before:transition-transform before:duration-150
+                                               hover:before:[transform:translate3d(0,0.5em,-1em)]">
+                                        Ver usuários
+                                   </a>
+                              }
+                         </div>
+
+                         @if (mensagem()) {
+                              <p class="mt-6 font-medium text-secundary">{{ mensagem() }}</p>
+                         }
+                    </div>
                </div>
+
+               <app-modal-add-usuario
+                    [show]="showModal"
+                    (close)="closeModal()"
+                    (cadastrado)="aoCadastrarUsuario($event)" />
           </div>
-
-         <app-modal-add-usuario
-         [show]="showModal"
-         (close)="closeModal()"
-         (cadastrado)="aoCadastrarUsuario($event)" />
-     </div>
-
-     <div class="custom-shape-divider-bottom-1768932957">
-          <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-              <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="shape-fill"></path>
-          </svg>
-     </div>
-</header>
+     </header>
+</div>

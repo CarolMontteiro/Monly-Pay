@@ -1,9 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
-@import "https://fonts.googleapis.com/css2?family=Inder&family=Petit+Formal+Script&family=Quicksand:wght@300..700&display=swap";
+/* Estilos globais. Fonte do título (Inder) + Tailwind. */
+@import "https://fonts.googleapis.com/css2?family=Inder&display=swap";
 @import "tailwindcss";
 
+/* Paleta e fontes do projeto: cada --color-NOME vira bg-NOME, text-NOME, border-NOME...
+   e cada --font-NOME vira font-NOME. Para mudar uma cor no site todo, mude aqui. */
 @theme {
-     --color-background: #E9DEEE;
-     --color-primary: #F36E66;
-     --color-secundary: #7B5AE5;
+     --color-background: #fff;
+     --color-primary: #D17495;
+     --color-secundary: #5B97A5;
+
+     /* Botões da Home */
+     --color-texto: #2A423B;
+     --color-botao: #F3ECEC;
+     --color-botao-borda: #E8A2BD;
+     --color-botao-sombra: #E3BBCB;
+     --color-botao-hover: #5B97A5;
+
+     --font-inder: "Inder", sans-serif;
 }
