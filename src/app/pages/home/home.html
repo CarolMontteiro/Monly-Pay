@@ -16,25 +16,13 @@
                          </h1>
 
                          <div class="flex gap-3 mt-6">
-                              <button (click)="openModal()"
-                                   class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
-                                          transform-3d transition duration-150 ease-out
-                                          hover:bg-botao-hover hover:text-white hover:translate-y-1
-                                          before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
-                                          before:[transform:translate3d(0,0.75em,-1em)] before:transition-transform before:duration-150
-                                          hover:before:[transform:translate3d(0,0.5em,-1em)]">
+                              <button appBotao (click)="openModal()">
                                    Adicionar usuário
-                                   <i class="fa-solid fa-user-plus ml-1"></i>
+                                   <i class="fa-solid fa-user-plus"></i>
                               </button>
 
                               @if (temUsuarios()) {
-                                   <a routerLink="/usuarios"
-                                        class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
-                                               transform-3d transition duration-150 ease-out
-                                               hover:bg-botao-hover hover:text-white hover:translate-y-1
-                                               before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
-                                               before:[transform:translate3d(0,0.75em,-1em)] before:transition-transform before:duration-150
-                                               hover:before:[transform:translate3d(0,0.5em,-1em)]">
+                                   <a appBotao routerLink="/usuarios">
                                         Ver usuários
                                    </a>
                               }
@@ -46,10 +34,10 @@
                     </div>
                </div>
 
-               <app-modal-add-usuario
+               <app-modal-usuario
                     [show]="showModal"
                     (close)="closeModal()"
-                    (cadastrado)="aoCadastrarUsuario($event)" />
+                    (salvo)="aoCadastrarUsuario($event)" />
           </div>
      </header>
 </div>

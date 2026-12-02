@@ -1,7 +1,119 @@
-<h1>Usuários</h1>
+<div class="relative min-h-screen bg-slate-50">
+     <div class="absolute inset-0
+                 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)]
+                 bg-[length:20px_30px]
+                 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]"></div>
 
-@for (usuario of usuarios(); track usuario.id) {
-  <p>{{ usuario.name }}</p>
-} @empty {
-    <p>Nenhum usuário encontrado</p>
-}
+     <main class="relative z-10 container mx-auto max-w-4xl px-6 py-16">
+          <a routerLink="/" class="inline-flex items-center gap-2 font-semibold text-secundary transition hover:text-primary">
+               <i class="fa-solid fa-arrow-left"></i>
+               Voltar
+          </a>
+
+          <header class="mt-8 mb-10 flex flex-wrap items-end justify-between gap-6">
+               <div>
+                    <h1 class="text-primary text-[50px] font-inder">Usuários</h1>
+                    @if (usuarios(); as lista) {
+                         <p class="text-secundary text-lg font-medium">
+                              @switch (modo()) {
+                                   @case ('excluir') { Selecione quem deseja excluir }
+                                   @case ('renomear') { Clique no usuário que deseja renomear }
+                                   @default { {{ lista.length }} {{ lista.length === 1 ? 'usuário cadastrado' : 'usuários cadastrados' }} }
+                              }
+                         </p>
+                    }
+               </div>
+
+               @if (usuarios()?.length) {
+                    <div class="flex gap-3 pb-3">
+                         @switch (modo()) {
+                              @case ('normal') {
+                                   <button appBotao (click)="entrarNoModo('renomear')">
+                                        <i class="fa-solid fa-pen"></i> Renomear
+                                   </button>
+                                   <button appBotao variante="perigo" (click)="entrarNoModo('excluir')">
+                                        <i class="fa-solid fa-trash"></i> Excluir
+                                   </button>
+                              }
+                              @case ('excluir') {
+                                   <button appBotao variante="perigo" (click)="sairDoModo()">Cancelar</button>
+                                   <button appBotao variante="perigo" (click)="abrirConfirmacao()" [disabled]="selecionados().length === 0">
+                                        <i class="fa-solid fa-trash"></i> Excluir ({{ selecionados().length }})
+                                   </button>
+                              }
+                              @case ('renomear') {
+                                   <button appBotao variante="perigo" (click)="sairDoModo()">Cancelar</button>
+                              }
+                         }
+                    </div>
+               }
+          </header>
+
+          @if (mensagem()) {
+               <p class="mb-6 font-medium text-secundary">{{ mensagem() }}</p>
+          }
+
+          @if (usuarios(); as lista) {
+               <ul class="grid gap-4 sm:grid-cols-2">
+                    @for (usuario of lista; track usuario.id) {
+                         <li>
+                              <button type="button" (click)="clicarNoCard(usuario)"
+                                   [attr.aria-pressed]="modo() === 'excluir' ? estaSelecionado(usuario.id) : null"
+                                   class="flex w-full items-center gap-4 p-4 text-left rounded-xl border-2 bg-white shadow-sm
+                                          transition duration-150 outline-offset-2 focus-visible:outline-2 focus-visible:outline-secundary"
+                                   [class.border-botao-borda]="!estaSelecionado(usuario.id)"
+                                   [class.cursor-default]="modo() === 'normal'"
+                                   [class.cursor-pointer]="modo() !== 'normal'"
+                                   [class.hover:-translate-y-[2px]]="modo() !== 'normal'"
+                                   [class.hover:shadow-md]="modo() !== 'normal'"
+                                   [class.hover:border-botao-hover]="modo() === 'renomear'"
+                                   [class.border-cancelar-borda]="estaSelecionado(usuario.id)"
+                                   [class.bg-cancelar-suave]="estaSelecionado(usuario.id)">
+
+                                   @if (modo() === 'excluir') {
+                                        <i class="text-2xl"
+                                             [class]="estaSelecionado(usuario.id)
+                                                  ? 'fa-solid fa-square-check text-cancelar-borda'
+                                                  : 'fa-regular fa-square text-texto/40'"></i>
+                                   }
+
+                                   <!-- Avatar com a inicial do nome -->
+                                   <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-botao-sombra text-texto text-xl font-inder uppercase">
+                                        {{ usuario.name.charAt(0) }}
+                                   </span>
+
+                                   <div class="min-w-0 flex-1">
+                                        <p class="truncate font-semibold text-texto">{{ usuario.name }}</p>
+                                        <p class="text-sm text-texto/60">Desde {{ usuario.created_at | date: 'dd/MM/yyyy' }}</p>
+                                   </div>
+
+                                   @if (modo() === 'renomear') {
+                                        <i class="fa-solid fa-pen text-secundary"></i>
+                                   }
+                              </button>
+                         </li>
+                    } @empty {
+                         <li class="col-span-full rounded-xl border-2 border-dashed border-botao-borda bg-white/70 p-10 text-center text-texto/70">
+                              Nenhum usuário cadastrado ainda.
+                         </li>
+                    }
+               </ul>
+          } @else {
+               <p class="text-texto/60">Carregando usuários...</p>
+          }
+     </main>
+
+     <app-modal-usuario
+          [show]="emEdicao() !== null"
+          [usuario]="emEdicao()"
+          (close)="emEdicao.set(null)"
+          (salvo)="aoRenomear($event)" />
+
+     <app-modal-confirmar-exclusao
+          [show]="confirmando()"
+          [nomes]="nomesSelecionados()"
+          [excluindo]="excluindo()"
+          [erro]="erroExclusao()"
+          (confirmar)="confirmarExclusao()"
+          (cancelar)="fecharConfirmacao()" />
+</div>

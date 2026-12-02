@@ -1,16 +1,17 @@
 import { NgOptimizedImage } from '@angular/common';
-import { Component, signal, inject, OnInit} from '@angular/core';
+import { Component, signal, inject, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-  //component
-import { ModalAddUsuario } from './modal-add-usuario/modal-add-usuario';
-import { Usuario, UserService } from './services/user.service';
+import { Usuario, UserService } from '../../services/user.service';
+import { Botao } from '../../shared/botao/botao';
+import { ModalUsuario } from '../../shared/modal-usuario/modal-usuario';
 
 @Component({
   selector: 'app-home',
   imports: [
     NgOptimizedImage,
-    ModalAddUsuario, 
+    ModalUsuario,
+    Botao,
     RouterLink],
   templateUrl: './home.html',
 })

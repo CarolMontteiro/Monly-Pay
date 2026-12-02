@@ -1,0 +1,27 @@
+@if (show()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-background"
+     (keydown.escape)="fechar(); $event.stopPropagation()">
+     <div class="bg-white bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[length:20px_30px] w-xl p-8 rounded-2xl text-center shadow-md">
+          <h3 class="text-primary text-3xl font-bold">{{ titulo() }}</h3>
+          <input
+          #inputNome
+          [value]="usuario()?.name ?? ''"
+          (keyup.enter)="salvar(inputNome.value)"
+          [disabled]="salvando()"
+          type="text"
+          maxlength="255"
+          class="w-[80%] mt-6 py-1.5 px-3 bg-zinc-100 rounded-md border-2 border-secundary focus:outline-none caret-secundary" />
+
+          @if (erro()) {
+          <p class="mt-3 text-sm font-medium text-primary">{{ erro() }}</p>
+          }
+
+          <div class="flex justify-end text-lg font-medium mt-10 gap-4">
+               <button appBotao variante="perigo" (click)="fechar()">Cancelar</button>
+               <button appBotao variante="sucesso" (click)="salvar(inputNome.value)" [disabled]="salvando()">
+                    {{ salvando() ? 'Salvando...' : 'Concluir' }}
+               </button>
+          </div>
+     </div>
+</div>
+}

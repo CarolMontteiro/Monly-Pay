@@ -1,0 +1,30 @@
+@if (show()) {
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-background"
+     (keydown.escape)="cancelar.emit(); $event.stopPropagation()">
+     <div class="bg-white bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[length:20px_30px] w-xl p-8 rounded-2xl text-center shadow-md">
+          <h3 class="text-primary text-3xl font-bold">Deseja mesmo excluir?</h3>
+
+          @if (emLista()) {
+               <ul class="mt-6 max-h-60 overflow-y-auto rounded-lg border-2 border-botao-borda bg-white text-left">
+                    @for (nome of nomes(); track $index) {
+                         <li class="px-4 py-2 font-semibold text-texto not-last:border-b border-botao-sombra">{{ nome }}</li>
+                    }
+               </ul>
+          } @else {
+               <p class="mt-6 text-xl font-semibold text-texto">{{ frase() }}</p>
+          }
+
+          @if (erro()) {
+          <p class="mt-3 text-sm font-medium text-primary">{{ erro() }}</p>
+          }
+
+          <div class="flex justify-end text-lg font-medium mt-10 gap-4">
+               <button #btnCancelar appBotao variante="perigo" (click)="cancelar.emit()" [disabled]="excluindo()">Cancelar</button>
+               <button appBotao variante="perigo" (click)="confirmar.emit()" [disabled]="excluindo()">
+                    <i class="fa-solid fa-trash"></i>
+                    {{ excluindo() ? 'Excluindo...' : 'Excluir' }}
+               </button>
+          </div>
+     </div>
+</div>
+}
