@@ -1,15 +1,10 @@
 <div class="relative min-h-screen bg-slate-50">
-     <!-- Grade do fundo: só decoração. A máscara apaga a grade aos poucos, do topo para baixo. -->
      <div class="absolute inset-0
                  bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)]
                  bg-[length:20px_30px]
                  [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_60%,transparent_100%)]"></div>
 
      <header class="relative z-10 flex justify-center items-center min-h-screen">
-          @if (showModal) {
-               <div class="fixed inset-0 bg-background"></div>
-          }
-
           <div class="container mx-auto">
                <div class="flex justify-center items-center gap-12">
                     <img ngSrc="/home.png" width="500" height="453" priority alt="Ilustração de uma lista de usuários com calendário">
@@ -21,8 +16,6 @@
                          </h1>
 
                          <div class="flex gap-3 mt-6">
-                              <!-- Botão 3D: o before: é a "base" rosa que fica atrás e abaixo do botão.
-                                   No hover o botão desce um pouco e a base sobe, dando a sensação de apertar. -->
                               <button (click)="openModal()"
                                    class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
                                           transform-3d transition duration-150 ease-out

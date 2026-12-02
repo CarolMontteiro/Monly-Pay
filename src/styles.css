@@ -2,8 +2,6 @@
 @import "https://fonts.googleapis.com/css2?family=Inder&display=swap";
 @import "tailwindcss";
 
-/* Paleta e fontes do projeto: cada --color-NOME vira bg-NOME, text-NOME, border-NOME...
-   e cada --font-NOME vira font-NOME. Para mudar uma cor no site todo, mude aqui. */
 @theme {
      --color-background: #fff;
      --color-primary: #D17495;
@@ -15,6 +13,15 @@
      --color-botao-borda: #E8A2BD;
      --color-botao-sombra: #E3BBCB;
      --color-botao-hover: #5B97A5;
+
+     /* Hover dos botões para cncelar e concluir */
+     --color-cancelar-suave: #F9DEDE;
+     --color-cancelar-sombra: #F0BFBF;
+     --color-cancelar-borda: #E39A9A;
+
+     --color-concluir-suave: #DAEFE1;
+     --color-concluir-sombra: #B7DDC4;
+     --color-concluir-borda: #8CC7A1;
 
      --font-inder: "Inder", sans-serif;
 }

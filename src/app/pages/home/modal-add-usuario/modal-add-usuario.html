@@ -1,7 +1,7 @@
 @if (show()) {
-<div class="absolute top-[50%] left-[50%] -translate-x-[50%] -translate-y-[50%]">
-     <div class="bg-white w-xl p-8 rounded-2xl text-center shadow-md">
-          <h3 class="text-primary text-2xl font-bold">Qual o nome do usuário?</h3>
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-background">
+     <div class="bg-white bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[length:20px_30px] w-xl p-8 rounded-2xl text-center shadow-md">
+          <h3 class="text-primary text-3xl font-bold">Qual o nome do usuário?</h3>
           <input
           #inputNome
           (keyup.enter)="salvar(inputNome.value)"
@@ -14,9 +14,25 @@
           <p class="mt-3 text-sm font-medium text-primary">{{ erro() }}</p>
           }
 
-          <div class="flex justify-end text-lg font-medium mt-10">
-               <button (click)="fechar()" class="py-2.5 px-5 border-2 border-secundary rounded-lg text-secundary mr-5 cursor-pointer hover:bg-background">Cancelar</button>
-               <button (click)="salvar(inputNome.value)" [disabled]="salvando()" class="py-2.5 px-5 bg-secundary rounded-lg text-white cursor-pointer disabled:opacity-60 disabled:cursor-wait hover:bg-[linear-gradient(0deg,rgba(255,100,110,1),rgba(255,160,104,1))]">
+          <div class="flex justify-end text-lg font-medium mt-10 gap-4">
+               <button (click)="fechar()"
+                    class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
+                           transform-3d transition duration-150 ease-out
+                           hover:bg-cancelar-suave hover:border-cancelar-borda hover:translate-y-1
+                           before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
+                           before:[transform:translate3d(0,0.75em,-1em)] before:transition before:duration-150
+                           hover:before:bg-cancelar-sombra hover:before:[transform:translate3d(0,0.5em,-1em)]">
+                    Cancelar
+               </button>
+
+               <button (click)="salvar(inputNome.value)" [disabled]="salvando()"
+                    class="relative py-3 px-4 rounded-xl border-2 border-botao-borda bg-botao text-texto text-[15px] font-semibold uppercase cursor-pointer
+                           transform-3d transition duration-150 ease-out
+                           hover:bg-concluir-suave hover:border-concluir-borda hover:translate-y-1
+                           before:absolute before:inset-0 before:rounded-[inherit] before:bg-botao-sombra before:content-['']
+                           before:[transform:translate3d(0,0.75em,-1em)] before:transition before:duration-150
+                           hover:before:bg-concluir-sombra hover:before:[transform:translate3d(0,0.5em,-1em)]
+                           disabled:opacity-60 disabled:cursor-wait">
                     {{ salvando() ? 'Salvando...' : 'Concluir' }}
                </button>
           </div>
