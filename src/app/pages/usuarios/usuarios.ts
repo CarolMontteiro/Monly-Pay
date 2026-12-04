@@ -7,36 +7,28 @@ import { Botao } from '../../shared/botao/botao';
 import { ModalConfirmarExclusao } from '../../shared/modal-confirmar-exclusao/modal-confirmar-exclusao';
 import { ModalUsuario } from '../../shared/modal-usuario/modal-usuario';
 
-// O que o clique no card faz depende do modo:
-//   normal   -> nada por enquanto (depois: abrir a página de detalhe do usuário)
-//   excluir  -> marca/desmarca o usuário
-//   renomear -> abre o modal com o nome dele
 type Modo = 'normal' | 'excluir' | 'renomear';
 
 @Component({
   selector: 'app-usuarios',
   imports: [RouterLink, DatePipe, Botao, ModalUsuario, ModalConfirmarExclusao],
   templateUrl: './usuarios.html',
-  // Esc em qualquer lugar da página sai do modo atual.
   host: { '(document:keydown.escape)': 'sairDoModo()' },
 })
 export class Usuarios implements OnInit {
   #userService = inject(UserService);
 
-  // undefined = carregando | [] = nenhum usuário | [...] = lista.
-  // É um signal comum (e não toSignal) porque a lista muda quando renomeamos ou excluímos.
   usuarios = signal<Usuario[] | undefined>(undefined);
 
   modo = signal<Modo>('normal');
-  selecionados = signal<number[]>([]); // ids marcados no modo excluir
-  emEdicao = signal<Usuario | null>(null); // usuário aberto no modal de renomear
+  selecionados = signal<number[]>([]);
+  emEdicao = signal<Usuario | null>(null);
 
   confirmando = signal(false);
   excluindo = signal(false);
   erroExclusao = signal<string | null>(null);
   mensagem = signal<string | null>(null);
 
-  // Nomes dos marcados, na ordem da lista, para o modal de confirmação.
   nomesSelecionados = computed(() =>
     (this.usuarios() ?? [])
       .filter((u) => this.selecionados().includes(u.id))
@@ -46,8 +38,6 @@ export class Usuarios implements OnInit {
   ngOnInit() {
     this.#userService.listar().subscribe((usuarios) => this.usuarios.set(usuarios));
   }
-
-  // ---- Modos ----
 
   entrarNoModo(modo: Modo) {
     this.selecionados.set([]);
@@ -74,11 +64,8 @@ export class Usuarios implements OnInit {
       case 'renomear':
         this.emEdicao.set(usuario);
         break;
-      // 'normal': a página de detalhe do usuário ainda vai ser criada.
     }
   }
-
-  // ---- Renomear ----
 
   aoRenomear(atualizado: Usuario) {
     this.usuarios.update((lista) =>
@@ -88,8 +75,6 @@ export class Usuarios implements OnInit {
     this.sairDoModo();
     this.avisar(`Usuário renomeado para ${atualizado.name}.`);
   }
-
-  // ---- Excluir ----
 
   abrirConfirmacao() {
     this.erroExclusao.set(null);
@@ -125,8 +110,6 @@ export class Usuarios implements OnInit {
       },
     });
   }
-
-  // ---- Mensagem de sucesso ----
 
   avisar(texto: string) {
     this.mensagem.set(texto);

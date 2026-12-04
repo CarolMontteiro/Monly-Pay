@@ -1,4 +1,3 @@
-/* Estilos globais. Fonte do título (Inder) + Tailwind. */
 @import "https://fonts.googleapis.com/css2?family=Inder&display=swap";
 @import "tailwindcss";
 
@@ -7,14 +6,12 @@
      --color-primary: #D17495;
      --color-secundary: #5B97A5;
 
-     /* Botões da Home */
      --color-texto: #2A423B;
      --color-botao: #F3ECEC;
      --color-botao-borda: #E8A2BD;
      --color-botao-sombra: #E3BBCB;
      --color-botao-hover: #5B97A5;
 
-     /* Hover dos botões para cncelar e concluir */
      --color-cancelar-suave: #F9DEDE;
      --color-cancelar-sombra: #F0BFBF;
      --color-cancelar-borda: #E39A9A;
