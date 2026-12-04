@@ -16,7 +16,6 @@ use Illuminate\Notifications\Notifiable;
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    // SoftDeletes: "excluir" preenche deleted_at em vez de apagar a linha.
     use HasFactory, Notifiable, SoftDeletes;
 
     /**
